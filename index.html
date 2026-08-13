@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para o Meu Amor ❤️ | Pedido Oficial de Desculpas</title>
+  <meta name="description" content="Um site especial, divertido e cheio de amor para pedir desculpas à mulher mais linda deste mundo." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Canvas para partículas de corações flutuantes -->
+  <canvas id="heartCanvas"></canvas>
+
+  <!-- Barra Superior de Controle & Música -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <div class="logo-badge">
+        <span class="pulse-icon">❤️</span>
+        <span class="logo-text">Operação: <strong>Perdão do Amor</strong></span>
+      </div>
+      
+      <div class="nav-actions">
+        <!-- Player de Música Synthesizer / Audio -->
+        <button id="musicToggleBtn" class="audio-btn" title="Ligar/Desligar Música Romântica">
+          <i class="fa-solid fa-volume-xmark" id="musicIcon"></i>
+          <span id="musicText">Música Fofa</span>
+          <div class="sound-bars" id="soundBars">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </button>
+
+        <!-- Botão de Atalho para o Perdão -->
+        <a href="#perdao-section" class="btn-quick-forgive">
+          <i class="fa-solid fa-heart"></i> Me Perdoa?
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-text-col">
+          <div class="emergency-tag">
+            <span class="tag-dot"></span>
+            <span>🚨 COMUNICADO OFICIAL DO TRIBUNAL DO AMOR</span>
+          </div>
+          
+          <h1 class="hero-title">
+            Como assim você achou que eu te chamei de <span class="highlight-feia">feia</span>?!
+          </h1>
+          
+          <p class="hero-subtitle">
+            Houve uma falha gravíssima de comunicação no universo! O seu namorado (que é completamente apaixonado por você) reuniu provas científicas, fotos indiscutíveis e este site interativo para provar que você é a mulher mais <strong>perfeita, gata e maravilhosa</strong> da história.
+          </p>
+
+          <div class="hero-stats-cards">
+            <div class="stat-card">
+              <div class="stat-icon">👑</div>
+              <div class="stat-value">1000/10</div>
+              <div class="stat-label">Nível de Perfeição</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🔬</div>
+              <div class="stat-value">0.00%</div>
+              <div class="stat-label">Probabilidade de Feiura</div>
+            </div>
+            <div class="stat-card highlight-stat">
+              <div class="stat-icon">🥺</div>
+              <div class="stat-value">999999%</div>
+              <div class="stat-label">Arrependimento Dele</div>
+            </div>
+          </div>
+
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="document.getElementById('scanner-section').scrollIntoView({behavior: 'smooth'})">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Ver Provas Científicas
+            </button>
+            <button class="btn btn-secondary" onclick="document.getElementById('quiz-section').scrollIntoView({behavior: 'smooth'})">
+              <i class="fa-solid fa-gamepad"></i> Fazer o Quiz da Verdade
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-image-col">
+          <div class="polaroid-hero-frame">
+            <div class="tape-sticker"></div>
+            <div class="hero-img-wrapper">
+              <img src="assets/uploaded_full.jpg" alt="A mulher mais linda do mundo" id="heroPhoto" />
+              <div class="hero-badge-overlay">
+                <i class="fa-solid fa-crown"></i> A Mais Linda do Mundo
+              </div>
+            </div>
+            <div class="polaroid-caption">
+              <p class="handwriting">"Olha pra essa deusa... Como alguém ousaria dizer o contrário?!"</p>
+              <div class="heart-react-btn" id="heroHeartReact">
+                <i class="fa-solid fa-heart"></i> <span id="reactCount">520</span> amores
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BANNER DE DECLARAÇÃO INTERATIVA ==================== -->
+    <section class="banner-strip">
+      <div class="marquee-content">
+        <span>✨ VOCÊ É PERFEITA ✨</span>
+        <span>❤️ DESCULPA POR SER BOBO ❤️</span>
+        <span>👑 A MAIS GATA DO PLANETA 👑</span>
+        <span>✨ NUNCA DUVIDE DA SUA BELEZA ✨</span>
+        <span>🥰 EU TE AMO MIL MILHÕES 🥰</span>
+        <span>✨ VOCÊ É PERFEITA ✨</span>
+        <span>❤️ DESCULPA POR SER BOBO ❤️</span>
+        <span>👑 A MAIS GATA DO PLANETA 👑</span>
+      </div>
+    </section>
+
+    <!-- ==================== SCANNER DE BELEZA 3000 ==================== -->
+    <section class="scanner-section" id="scanner-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-microchip"></i> TECNOLOGIA DE PONTA</span>
+          <h2 class="section-title">Detector Biométrico de Beleza 3000</h2>
+          <p class="section-desc">Colocamos a sua foto no nosso supercomputador para fazer uma análise quântica de feiura vs perfeição.</p>
+        </div>
+
+        <div class="scanner-container">
+          <div class="scanner-screen">
+            <div class="scanner-photo-box" id="scannerBox">
+              <img src="assets/uploaded_full.jpg" alt="Foto para análise biométrica" />
+              <div class="scanner-laser" id="scannerLaser"></div>
+              <div class="scanner-grid-overlay"></div>
+              <div class="scanner-target-circle"></div>
+              
+              <!-- Status Overlay -->
+              <div class="scanner-status-tag" id="scannerStatusTag">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Pronto para escanear
+              </div>
+            </div>
+
+            <div class="scanner-dashboard">
+              <h3 class="dash-title"><i class="fa-solid fa-chart-pie"></i> Relatório de Telemetria</h3>
+              
+              <div class="metric-group">
+                <div class="metric-info">
+                  <span>Brilho no Olhar & Charme:</span>
+                  <span class="metric-val" id="metric1">100%</span>
+                </div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar1" style="width: 100%;"></div></div>
+              </div>
+
+              <div class="metric-group">
+                <div class="metric-info">
+                  <span>Poder de Deixar o Namorado Bobo:</span>
+                  <span class="metric-val" id="metric2">1000%</span>
+                </div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar2" style="width: 100%;"></div></div>
+              </div>
+
+              <div class="metric-group">
+                <div class="metric-info">
+                  <span>Proporção Áurea do Sorriso:</span>
+                  <span class="metric-val" id="metric3">Infinito</span>
+                </div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar3" style="width: 100%;"></div></div>
+              </div>
+
+              <div class="metric-group error-metric">
+                <div class="metric-info">
+                  <span>Nível de Feiura Detectado:</span>
+                  <span class="metric-val text-error" id="metric4">0.000000% (Erro: Inexistente)</span>
+                </div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill fill-zero" id="bar4" style="width: 0%;"></div></div>
+              </div>
+
+              <div class="scanner-result-box" id="scannerResultBox">
+                <div class="result-badge"><i class="fa-solid fa-shield-heart"></i> LAUDO OFICIAL PERICIAL</div>
+                <p id="scannerVerdictText">
+                  "Conclusão médica e estética: O indivíduo sob teste é um monumento de beleza 10/10. O namorado cometeu gafe imperdoável e necessita de abraços urgentes."
+                </p>
+              </div>
+
+              <button class="btn btn-scan" id="startScanBtn" onclick="runBeautyScanner()">
+                <i class="fa-solid fa-radar"></i> Iniciar Varredura de Alta Precisão
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ DA VERDADE INQUESTIONÁVEL ==================== -->
+    <section class="quiz-section" id="quiz-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-circle-question"></i> TESTE DE CONHECIMENTO</span>
+          <h2 class="section-title">O Quiz da Verdade Inquestionável</h2>
+          <p class="section-desc">Responda com total sinceridade (todas as respostas certas levarão à vitória do amor!).</p>
+        </div>
+
+        <div class="quiz-card-wrapper">
+          <div class="quiz-box" id="quizBox">
+            <!-- Barra de Progresso do Quiz -->
+            <div class="quiz-progress-header">
+              <span id="quizStepText">Pergunta 1 de 4</span>
+              <div class="quiz-steps-dots" id="quizDots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+            </div>
+
+            <!-- Pergunta Dinâmica -->
+            <div class="quiz-body">
+              <h3 class="quiz-question" id="quizQuestion">
+                Carregando pergunta...
+              </h3>
+
+              <div class="quiz-options-grid" id="quizOptions">
+                <!-- Inserido via Javascript -->
+              </div>
+            </div>
+
+            <!-- Feedback de Resposta -->
+            <div class="quiz-feedback-box" id="quizFeedback"></div>
+          </div>
+
+          <!-- Tela de Resultado do Quiz (Oculta inicialmente) -->
+          <div class="quiz-result-card hidden" id="quizResultCard">
+            <div class="trophy-icon">🏆</div>
+            <h3 class="result-title">GABARITOU COM 1000 PONTOS!</h3>
+            <p class="result-subtitle">Você provou oficialmente o que todos já sabiam: Você é a dona da razão e a mulher mais linda do mundo!</p>
+            <div class="result-certificate">
+              <div class="cert-border">
+                <div class="cert-header">CERTIFICADO DE DEUSA DO UNIVERSO</div>
+                <div class="cert-name">Conferido ao Meu Amor ❤️</div>
+                <p class="cert-desc">Por ser 100% linda, 100% cheirosa, 100% dona do meu coração e estar 100% com a razão sempre.</p>
+                <div class="cert-signature">Assinado: Seu namorado arrependido e apaixonado</div>
+              </div>
+            </div>
+            <button class="btn btn-primary mt-4" onclick="restartQuiz()">
+              <i class="fa-solid fa-rotate-right"></i> Refazer o Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GALERIA & MOMENTOS ==================== -->
+    <section class="gallery-section" id="gallery-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-camera-retro"></i> GALERIA DE PERFEIÇÃO</span>
+          <h2 class="section-title">O Mural dos Momentos Mais Lindos</h2>
+          <p class="section-desc">Cada foto sua é uma obra de arte que merecia estar exposta no Louvre.</p>
+        </div>
+
+        <!-- Grid de Fotos & Mídias -->
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Item Principal com a Foto Carregada -->
+          <div class="gallery-item polaroid-card tilt-card" onclick="openLightbox('assets/uploaded_full.jpg', 'Olha essa pose, esse cabelo, esse estilo... Uma verdadeira obra prima!')">
+            <div class="tape-corner"></div>
+            <div class="gallery-img-holder">
+              <img src="assets/uploaded_full.jpg" alt="Foto deslumbrante" />
+              <div class="zoom-indicator"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            </div>
+            <div class="polaroid-text">
+              <span class="tag-fofa">Foto 10/10 ✨</span>
+              <p>"Dona da beleza mais hipnotizante!"</p>
+            </div>
+          </div>
+
+          <!-- Card Dinâmico: Motivo 1 -->
+          <div class="gallery-item love-note-card">
+            <div class="note-icon">🌸</div>
+            <h4>Motivo #1</h4>
+            <p>"O seu sorriso ilumina qualquer dia cinzento. Você fica linda de qualquer jeito, mesmo acordando descabelada!"</p>
+            <span class="note-author">- Do seu amor</span>
+          </div>
+
+          <!-- Card Dinâmico: Motivo 2 -->
+          <div class="gallery-item love-note-card highlight-card">
+            <div class="note-icon">💖</div>
+            <h4>A Verdade Nua e Crua</h4>
+            <p>"Se beleza fosse crime, você pegava prisão perpétua sem direito a fiança!"</p>
+            <span class="note-author">- Veredito final</span>
+          </div>
+        </div>
+
+        <!-- Área Interativa de Upload para Adicionar Mais Fotos e Vídeos -->
+        <div class="media-upload-container">
+          <div class="upload-dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+            <input type="file" id="fileInput" multiple accept="image/*,video/*" style="display: none;" onchange="handleFileUpload(event)" />
+            <div class="dropzone-content">
+              <div class="upload-icon-circle">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+              <h4>Quer colocar mais fotos ou vídeos nossos?</h4>
+              <p>Clique aqui ou arraste e solte fotos e vídeos do seu celular/computador!</p>
+              <span class="upload-badge">+ Adicionar mais lembranças</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seção de Vídeos Adicionados (Aparece dinamicamente se houver vídeos) -->
+        <div class="videos-container hidden" id="videosSection">
+          <h3 class="sub-section-title"><i class="fa-solid fa-film"></i> Nossos Vídeos Especiais</h3>
+          <div class="videos-grid" id="videosGrid">
+            <!-- Inseridos via Javascript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VALES-AMOR INTERATIVOS ==================== -->
+    <section class="coupons-section" id="coupons-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-ticket"></i> COMPENSAÇÃO OFICIAL</span>
+          <h2 class="section-title">Vales-Amor de Indenização</h2>
+          <p class="section-desc">Como pedido de desculpas, você tem direito a resgatar todos estes cupons sem custo!</p>
+        </div>
+
+        <div class="coupons-grid">
+          <!-- Cupom 1 -->
+          <div class="coupon-card" onclick="claimCoupon(this, 'Jantar Favorito')">
+            <div class="coupon-badge">VÁLIDO HOJE</div>
+            <div class="coupon-icon">🍔🍣🍕</div>
+            <h3 class="coupon-title">Vale: Jantar / Lanche dos Sonhos</h3>
+            <p class="coupon-desc">Você escolhe o lugar e o que comer. O namorado paga a conta com um sorriso no rosto.</p>
+            <button class="btn-claim-coupon"><i class="fa-solid fa-gift"></i> Resgatar Cupom</button>
+          </div>
+
+          <!-- Cupom 2 -->
+          <div class="coupon-card" onclick="claimCoupon(this, 'Massagem Relaxante')">
+            <div class="coupon-badge">PREMIUM</div>
+            <div class="coupon-icon">💆‍♀️✨</div>
+            <h3 class="coupon-title">Vale: Massagem nos Pés / Costas</h3>
+            <p class="coupon-desc">Massagem caprichada e relaxante até você pegar no sono, sem o namorado reclamar de cansaço.</p>
+            <button class="btn-claim-coupon"><i class="fa-solid fa-gift"></i> Resgatar Cupom</button>
+          </div>
+
+          <!-- Cupom 3 -->
+          <div class="coupon-card" onclick="claimCoupon(this, 'Beijos e Cafuné')">
+            <div class="coupon-badge">ILIMITADO</div>
+            <div class="coupon-icon">🫂💋</div>
+            <h3 class="coupon-title">Vale: 1.000 Beijos & Cafuné</h3>
+            <p class="coupon-desc">Sessão intensiva de carinho, abraço quentinho e beijinhos a qualquer hora do dia.</p>
+            <button class="btn-claim-coupon"><i class="fa-solid fa-gift"></i> Resgatar Cupom</button>
+          </div>
+
+          <!-- Cupom 4 -->
+          <div class="coupon-card" onclick="claimCoupon(this, 'Razão Absoluta')">
+            <div class="coupon-badge">PODER TOTAL</div>
+            <div class="coupon-icon">👑🎯</div>
+            <h3 class="coupon-title">Vale: Ter Sempre a Razão</h3>
+            <p class="coupon-desc">Em qualquer discussão ou escolha de filme, você está 100% certa e ninguém pode discordar.</p>
+            <button class="btn-claim-coupon"><i class="fa-solid fa-gift"></i> Resgatar Cupom</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CARTA DE AMOR INTERATIVA COM ENVELOPE 3D ==================== -->
+    <section class="letter-section" id="letter-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-envelope-open-text"></i> DO FUNDO DO CORAÇÃO</span>
+          <h2 class="section-title">Uma Cartinha Sincera Para Você</h2>
+          <p class="section-desc">Clique no envelope para abrir o selo de cera e ler o que escrevi.</p>
+        </div>
+
+        <div class="envelope-wrapper">
+          <div class="envelope" id="envelope" onclick="toggleEnvelope()">
+            <div class="envelope-flap"></div>
+            <div class="wax-seal" id="waxSeal">
+              <span>❤️</span>
+            </div>
+            <div class="envelope-pocket"></div>
+            
+            <div class="letter-paper" id="letterPaper">
+              <div class="letter-content">
+                <div class="letter-stamp">🌹 Com Amor</div>
+                <h3 class="letter-greeting">Meu amor mais lindo do mundo,</h3>
+                <p>
+                  Escrevo isso porque jamais, em hipótese alguma, quero que você pense que eu te acho feia. Você é a mulher mais deslumbrante que meus olhos já viram.
+                </p>
+                <p>
+                  Quando você sorri, o meu mundo inteiro para. Amo cada detalhe seu, seu rosto, seu jeito engraçado, seu carinho e até as suas caretas mais doidas que só te deixam ainda mais linda e apaixonante.
+                </p>
+                <p>
+                  Desculpa se falei algo de forma errada ou dei a entender qualquer bobagem. Você é a minha deusa, minha parceira e o meu maior motivo de orgulho.
+                </p>
+                <div class="letter-sign">
+                  <p>Para sempre seu,</p>
+                  <p class="sig-name">O seu namorado que te ama demais ❤️</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="envelope-tip" id="envelopeTip">
+            <i class="fa-solid fa-hand-pointer animate-bounce"></i> Clique no selo de coração para abrir a carta!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GERADOR DE ELOGIOS INSTANTÂNEOS ==================== -->
+    <section class="compliment-section">
+      <div class="container compliment-box">
+        <div class="compliment-icon">💌</div>
+        <h3 class="compliment-title">Precisa de mais uma dose de verdade?</h3>
+        <p class="compliment-text" id="complimentText">
+          "Você é tão linda que até a lua deve ter inveja do seu brilho."
+        </p>
+        <button class="btn btn-sparkle" onclick="generateNewCompliment()">
+          <i class="fa-solid fa-dice"></i> Gerar Outro Elogio Verdadeiro
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== O FAMOSO BOTÃO FUJÃO DO PERDÃO ==================== -->
+    <section class="forgive-section" id="perdao-section">
+      <div class="container">
+        <div class="forgive-card">
+          <div class="forgive-header-icon">🥺👉👈</div>
+          <h2 class="forgive-title">E agora... A pergunta que não quer calar:</h2>
+          <p class="forgive-subtitle">
+            Depois de todas as provas científicas, laudos de beleza e declarações sinceras... <strong>Você me perdoa, meu amor?</strong>
+          </p>
+
+          <div class="forgive-arena" id="forgiveArena">
+            <!-- Botão SIM -->
+            <button class="btn btn-forgive-yes" id="btnYes" onclick="celebrateForgiveness()">
+              <i class="fa-solid fa-heart"></i> SIM, MEU AMOR! EU TE PERDÕO ❤️
+            </button>
+
+            <!-- Botão NÃO (O Fujão) -->
+            <button class="btn btn-forgive-no" id="btnNo" onmouseenter="dodgeNoButton()" onclick="dodgeNoButton()" ontouchstart="dodgeNoButton()">
+              <i class="fa-solid fa-face-frown"></i> Não 😤
+            </button>
+          </div>
+
+          <p class="forgive-hint" id="forgiveHint">
+            (Dica: O botão "Não" parece estar com um pequeno defeito de fábrica... Experimente tentar clicar nele! 😜)
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL DE CELEBRAÇÃO DO PERDÃO ==================== -->
+  <div class="modal-backdrop hidden" id="celebrationModal">
+    <div class="modal-card animate-pop">
+      <div class="modal-decor-hearts">💖✨🎉✨💖</div>
+      <div class="modal-icon-big">🥳🎉❤️</div>
+      <h2 class="modal-title">EBAAAA! VOCÊ ME PERDOOU!</h2>
+      <p class="modal-desc">
+        A paz mundial foi restaurada no nosso relacionamento! Prometo te encher de beijos, te lembrar todos os dias o quanto você é linda e nunca mais falar besteira!
+      </p>
+      
+      <div class="modal-photo-wrapper">
+        <img src="assets/uploaded_full.jpg" alt="A dona do meu coração" />
+        <div class="modal-photo-tag">A Rainha Mais Linda de Todas 👑</div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeCelebrationModal()">
+          <i class="fa-solid fa-kiss-wink-heart"></i> Cobrar Meus Beijos Agora
+        </button>
+        <button class="btn btn-secondary" onclick="shareWhatsApp()">
+          <i class="fa-brands fa-whatsapp"></i> Mandar pro Namorado no WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX PARA FOTOS ==================== -->
+  <div class="lightbox-modal hidden" id="lightboxModal" onclick="closeLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+      <img src="" id="lightboxImg" alt="Foto ampliada" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>Feito com todo o amor, carinho e arrependimento do mundo pelo seu namorado ❤️</p>
+      <span class="footer-small">© 2026 - Certificado de Amor Incondicional & Beleza Eterna</span>
+    </div>
+  </footer>
+
+  <!-- Script Principal -->
+  <script src="script.js"></script>
+</body>
+</html>
